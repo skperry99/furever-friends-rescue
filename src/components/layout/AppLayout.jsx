@@ -1,17 +1,15 @@
-import { Outlet } from "react-router-dom";
-import Header from "./Header.jsx";
-import Navbar from "./Navbar.jsx";
-import Footer from "./Footer.jsx";
-import banner from "../../assets/images/banner-graphic.jpg";
+import { Outlet, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
 
 export default function AppLayout() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <>
-      <Header title="Furever Friends Rescue" imageUrl={banner} />
-      <Navbar />
-      <main role="main">
-        <Outlet />
-      </main>
+      <header><Navbar key={pathname} /></header>
+      <main><Outlet /></main>
       <Footer />
     </>
   );

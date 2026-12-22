@@ -21,7 +21,7 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route
               index
-              element={<HomePage title="Welcome to Furever Friends Rescue" />}
+              element={<HomePage />}
             />
             <Route path="about" element={<AboutPage title="About Us" />} />
             <Route

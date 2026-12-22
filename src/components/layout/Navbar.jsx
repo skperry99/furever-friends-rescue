@@ -1,65 +1,31 @@
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
-import logo from "../../assets/images/logo.jpg";
+import { FontAwesomeIcon as Icon } from "@fortawesome/react-fontawesome";
+import { faPaw, faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faHeart } from "@fortawesome/free-regular-svg-icons";
+
+const links = [["/", "Home"], ["/animals", "Adopt"], ["/about", "About Us"], ["/stories", "Stories"], ["/contact", "Contact"]];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const closeMenu = () => setIsOpen(false);
-
+  const [open, setOpen] = useState(false);
   return (
-    <nav className="navbar">
-      <NavLink to="/" end aria-label="Go to Home" onClick={closeMenu}>
-        <img
-          src={logo}
-          id="navLogo"
-          height="60"
-          alt="Furever Friends Rescue logo: cat and dog"
-        />
+    <nav className="wrap navbar" onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
+      <NavLink className="brand" to="/" onClick={() => setOpen(false)}>
+        <Icon icon={faPaw} />
+        <span>Furever Friends<small>Rescue</small></span>
       </NavLink>
-
-      {/* Mobile toggle button */}
-      <button
-        className="navToggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded={isOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setIsOpen((v) => !v)}
-      >
-        <span className="navToggleBar" />
-        <span className="navToggleBar" />
-        <span className="navToggleBar" />
+      <button className="navToggle" aria-label="Toggle navigation" aria-expanded={open}
+        aria-controls="navigation" onClick={() => setOpen(!open)}>
+        <Icon icon={open ? faXmark : faBars} />
       </button>
-
-      <ul
-        id="primary-navigation"
-        className={`navbarList ${isOpen ? "isOpen" : ""}`}
-      >
-        <li>
-          <NavLink className="navListItem" to="/" end onClick={closeMenu}>
-            Home
-          </NavLink>
-        </li>
-        <li>
-          <NavLink className="navListItem" to="/about" onClick={closeMenu}>
-            About
-          </NavLink>
-        </li>
-        <li>
-          <NavLink className="navListItem" to="/contact" onClick={closeMenu}>
-            Contact
-          </NavLink>
-        </li>
-        <li>
-          <NavLink className="navListItem" to="/animals" onClick={closeMenu}>
-            Animals
-          </NavLink>
-        </li>
-        <li>
-          <NavLink className="navListItem" to="/stories" onClick={closeMenu}>
-            Stories
-          </NavLink>
-        </li>
-      </ul>
+      <div id="navigation" className={open ? "open" : ""}>
+        {links.map(([path, label]) => (
+          <NavLink key={path} to={path} onClick={() => setOpen(false)}>{label}</NavLink>
+        ))}
+      </div>
+      <NavLink className="pill" to="/volunteer" onClick={() => setOpen(false)}>
+        <Icon icon={faHeart} /> Volunteer
+      </NavLink>
     </nav>
   );
 }
