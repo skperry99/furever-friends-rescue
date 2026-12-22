@@ -1,99 +1,58 @@
 # 🐾 Furever Friends Rescue
 
-A playful, community-focused pet adoption platform.
+[Explore the live demo](https://furever-friends-rescue.netlify.app/) · [Meet the animals](https://furever-friends-rescue.netlify.app/animals) · [Try Oliver’s adoption form](https://furever-friends-rescue.netlify.app/adoption/oliver)
 
-<p align="left">
+Furever Friends Rescue is a responsive React app for a fictional animal shelter. Browse 12 illustrated pet profiles, from Oliver the mischievous kitten to Ralphie the “Fire-Breathing Demon” of a guinea pig.
 
-  <a href="https://react.dev/">
-    <img src="https://img.shields.io/badge/React-18.0+-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  </a>
+> **Demo only.** Adoption and contact forms let you review and edit your answers without sending or saving them. Stories you add disappear when you leave the page or refresh. Use sample information when trying the forms.
 
-  <a href="https://vitejs.dev/">
-    <img src="https://img.shields.io/badge/Vite-%5E4.0-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-  </a>
+## Take a tour
 
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+- **Find a friend.** Meet four featured pets on the homepage or filter the full gallery by dogs, cats, and other pets.
+- **Try an adoption inquiry.** Open a pet’s card to see their bio beside the form, or start at [Adoption](https://furever-friends-rescue.netlify.app/adoption) and choose a pet from the list. Required fields and email validation run before review.
+- **Visit the rescue.** The [Contact page](https://furever-friends-rescue.netlify.app/contact) pairs a message form with the fictional shelter’s hours, address, and phone number.
+- **Read [adoption stories](https://furever-friends-rescue.netlify.app/stories).** Add a story of up to 800 characters to preview it at the top of the list.
+- **Get involved.** Learn [about the rescue](https://furever-friends-rescue.netlify.app/about), explore [volunteer roles](https://furever-friends-rescue.netlify.app/volunteer), or browse [careers](https://furever-friends-rescue.netlify.app/careers).
 
-  <a href="https://reactrouter.com/">
-    <img src="https://img.shields.io/badge/React_Router-6+-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white" />
-  </a>
+## Run locally
 
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/Prettier-2.8+-F7B93E?style=for-the-badge&logo=prettier&logoColor=white" />
+Use npm and Node.js 20.19.0 or later, below 23, as specified in [package.json](./package.json). Netlify uses Node.js 20.19.0.
 
-  <img src="https://img.shields.io/badge/Made%20with-%F0%9F%90%BE%20and%20%F0%9F%92%95-ff69b4?style=for-the-badge" />
+```sh
+git clone https://github.com/skperry99/furever-friends-rescue.git
+cd furever-friends-rescue
+npm ci
+npm run dev
+```
 
-</p>
+Open the local URL printed by Vite. No API keys, database, or backend service are required.
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server with live updates |
+| `npm run lint` | Check the code with ESLint |
+| `npm run build` | Create the production build in `dist/` |
+| `npm run preview` | Serve the production build locally after building |
 
-## 🌐 Live Demo & Source
+## Project guide
 
-- **Live Site (Netlify)**: https://furever-friends-rescue.netlify.app/  
-- **Source Code (GitHub)**: https://github.com/skperry99/furever-friends-rescue  
+The app uses React 19, React Router 7, Vite 7, and Font Awesome. Custom CSS pairs a cream and teal palette with Fredoka headings and Nunito body text. On smaller screens, the navigation collapses and form fields stack vertically.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://furever-friends-rescue.netlify.app/)
+| To change | Start here |
+| --- | --- |
+| Pet names, bios, images, and filter categories | [Animal data](./src/helpers/animals.js) |
+| Featured pets | [Homepage](./src/pages/HomePage.jsx) |
+| Adoption and contact validation and review | [Shared form](./src/components/Form.jsx) |
+| Story previews | [Stories page](./src/pages/StoriesPage.jsx) and [story form](./src/components/StoryForm.jsx) |
+| Routes and navigation | [App routes](./src/app/App.jsx) and [navigation](./src/components/layout/Navbar.jsx) |
+| Colors, typography, and responsive layouts | [Global styles](./src/globals.css) |
 
----
+Pet profile URLs use slugs generated from pet names. If you rename a featured animal, update its slug in the homepage’s `featured` list too.
 
-## 🐶 Overview
+## Deployment
 
-Furever Friends Rescue is a cheerful, story-driven React web app that simulates a pet adoption experience at a fictional animal rescue.
-
-Visitors can:
-
-- Browse adoptable animals with photos and personality-filled bios  
-- Submit adoption interest forms that pre-fill the selected animal  
-- Share their own adoption stories with the community  
-- Learn how to volunteer or join the team  
-
-It combines humor and heart with clean design and dynamic navigation to create an engaging, interactive user journey — letting users browse adoptable pets, meet their stories, and find a furever friend.
-
-The project showcases modern front-end practices with **React**, **React Router**, and a custom, playful UI theme.
-
----
-
-## ✨ Features
-
-| Category                  | Description                                               |
-| ------------------------- | --------------------------------------------------------- |
-| 🐾 Adoptable pets gallery | Browse shelter pets with images, names, and short bios    |
-| 📄 Smart adoption form    | Auto-fills the animal’s name from the selected card       |
-| 💌 Contact form           | Send general inquiries to the rescue                      |
-| 📖 Adoption stories       | Submit and display community adoption stories             |
-| 🎉 Delight moments        | Confetti celebration for adoption interest submissions    |
-| 🎨 Cute & polished UI     | Soft pastels, rounded cards, and gentle animations        |
-| 📱 Responsive design      | Optimized for desktop, tablet, and mobile                 |
-| ✅ Form validation        | Required fields and basic client-side validation          |
-
----
-
-## 🛠️ Tech Stack
-
-**Frontend**
-
-- React (Vite)
-- React Router
-- JavaScript (ES6+)
-- Local state management
-
-**Styling & UX**
-
-- Custom CSS (soft, playful rescue theme)
-- Responsive layout & media queries
-- CSS animations & micro-interactions
-- SVG icons & paw-print accents
-- Confetti celebration (canvas-confetti)
-
-**Tooling**
-
-- Git & GitHub
-- Prettier
-- Netlify (deployment & hosting)
-
----
+Netlify builds from `main` with `npm run build` and publishes `dist/`. The rewrite in [netlify.toml](./netlify.toml) serves `index.html` for client-side routes so visitors can open or refresh a link like `/adoption/oliver` directly.
 
 ## License
 
-This project is licensed under the MIT License – see the [LICENSE](./LICENSE) file for details.
-
+[MIT](./LICENSE) © 2025 Sarah Perry
