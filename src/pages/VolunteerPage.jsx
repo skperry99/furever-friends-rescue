@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 export default function VolunteerPage({ title = "Volunteer with Us" }) {
   return (
     <section className="volunteerPage" aria-labelledby="volunteer-heading">
       <div className="pageContent">
-        <h2 id="volunteer-heading">{title}</h2>
+        <h1 id="volunteer-heading">{title}</h1>
 
         <p>
           <strong>Unleash your potential:</strong> Furever Friends Rescue is
@@ -12,7 +13,7 @@ export default function VolunteerPage({ title = "Volunteer with Us" }) {
           symphony of happy purrs? You might be the purr-fect fit for our team!
         </p>
 
-        <h3>We’re looking for:</h3>
+        <h2>We’re looking for:</h2>
         <ul className="volunteerList">
           <li className="volunteerListItem">
             <strong>Chief Poop Scooper & Kennel Interior Designer:</strong> Keep
@@ -36,7 +37,7 @@ export default function VolunteerPage({ title = "Volunteer with Us" }) {
           </li>
         </ul>
 
-        <h3>Ideal candidates will:</h3>
+        <h2>Ideal candidates will:</h2>
         <p>
           Have a genuine love for animals (obviously), a good sense of humor
           (you’ll need it), and thrive on teamwork—because wrangling a litter of
@@ -44,6 +45,7 @@ export default function VolunteerPage({ title = "Volunteer with Us" }) {
           willing to master dog-walking in the rain and strategic cat-napping
           during thunderstorms.
         </p>
+          <Link className="pill" to="/contact">Ask about volunteering</Link>
       </div>
     </section>
   );

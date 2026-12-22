@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import shelter2 from "../assets/images/shelter2.jpg";
 
 export default function AboutPage({ title = "About Us" }) {
@@ -7,14 +8,14 @@ export default function AboutPage({ title = "About Us" }) {
         <div className="aboutMedia">
           <img
             src={shelter2}
-            alt="Exterior of Furever Friends Rescue"
+            alt="Volunteers caring for pets at the shelter"
             loading="lazy"
             decoding="async"
           />
         </div>
 
         <div className="aboutText">
-          <h2 id="about-heading">{title}</h2>
+          <h1 id="about-heading">{title}</h1>
 
           <p>
             The shelter is home to a delightful mix of personalities. There’s
@@ -35,6 +36,7 @@ export default function AboutPage({ title = "About Us" }) {
             and always offer love, you’ve come to the right place. Visit Furever
             Friends Rescue and find your purr-fectly imperfect match!
           </p>
+          <Link className="pill" to="/animals">Meet the animals</Link>
         </div>
       </div>
     </section>

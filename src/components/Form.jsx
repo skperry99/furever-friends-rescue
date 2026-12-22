@@ -1,142 +1,69 @@
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useRef, useState } from "react";
+import { FontAwesomeIcon as Icon } from "@fortawesome/react-fontawesome";
+import { faArrowRight, faPen, faEnvelope, faPaw } from "@fortawesome/free-solid-svg-icons";
+import { animals } from "../helpers/animals";
 
-export default function Form({ selectedAnimalName = "" }) {
-  const { animalName } = useParams();
+export default function Form({ adoption = false, animal }) {
+  const [review, setReview] = useState(null);
+  const heading = useRef(null);
+  const messageLabel = adoption ? "About your home" : "Message";
 
-  // slug from route (e.g. "mr-whiskers") – may be empty on Contact page
-  const initialNameFromRoute = animalName ? decodeURIComponent(animalName) : "";
-
-  // prefer the pretty name from props, fall back to route if needed
-  const initialName = selectedAnimalName || initialNameFromRoute;
-
-  const [animalNameForm, setAnimalNameForm] = useState(initialName);
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    message: "",
-  });
-  const [submitMessage, setSubmitMessage] = useState("");
-  const [showMessage, setShowMessage] = useState(false);
-
-  // true when we’re on /adoption or /adoption/:slug
-  const isAdoptMode = Boolean(animalName || selectedAnimalName);
-
-  useEffect(() => {
-    // keep the form field in sync if the selected animal changes
-    setAnimalNameForm(initialName);
-  }, [initialName]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const message = isAdoptMode
-      ? `Thank you for your interest in adopting ${
-          animalNameForm || "this pet"
-        }! We will contact you soon.`
-      : "Thank you! We will contact you soon.";
-
-    // Reset fields (keep animal name filled in adopt mode)
-    setFormData({ firstName: "", lastName: "", email: "", message: "" });
-    if (!isAdoptMode) setAnimalNameForm("");
-
-    setSubmitMessage(message);
-    setShowMessage(true);
-  };
+  function submit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setReview(Object.fromEntries(data));
+    heading.current.focus();
+  }
 
   return (
-    <div className="formContainer">
-      <form id="form" onSubmit={handleSubmit} noValidate>
-        {/* Animal field (only visible for adopt mode) */}
-        {isAdoptMode && (
-          <div>
-            <label htmlFor="animalName">Animal Name</label>
-            <input
-              type="text"
-              id="animalName"
-              name="animalName"
-              value={animalNameForm}
-              onChange={(e) => setAnimalNameForm(e.target.value)}
-              autoComplete="off"
-            />
-          </div>
+    <section className="paper">
+      <h2 ref={heading} tabIndex={-1}>
+        <Icon icon={adoption ? faPaw : faEnvelope} />
+        {review ? "Review your details" : adoption ? "Adoption interest" : "Write to us"}
+      </h2>
+      <form hidden={!!review} onSubmit={submit}>
+        {adoption && !animal && (
+          <label>Pet
+            <select name="pet" required defaultValue="">
+              <option value="" disabled>Choose a friend</option>
+              {animals.map(pet => <option key={pet.id}>{pet.name}</option>)}
+            </select>
+          </label>
         )}
-
-        <div>
-          <label htmlFor="firstName">First Name</label>
-          <input
-            type="text"
-            id="firstName"
-            name="firstName"
-            placeholder="First name..."
-            required
-            value={formData.firstName}
-            onChange={handleChange}
-            autoComplete="given-name"
-          />
+        <div className="names">
+          <label>First name
+            <input name="firstName" autoComplete="given-name" required pattern=".*\S.*" />
+          </label>
+          <label>Last name
+            <input name="lastName" autoComplete="family-name" required pattern=".*\S.*" />
+          </label>
         </div>
-
-        <div>
-          <label htmlFor="lastName">Last Name</label>
-          <input
-            type="text"
-            id="lastName"
-            name="lastName"
-            placeholder="Last name..."
-            required
-            value={formData.lastName}
-            onChange={handleChange}
-            autoComplete="family-name"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Email address..."
-            required
-            value={formData.email}
-            onChange={handleChange}
-            autoComplete="email"
-          />
-        </div>
-
-        {/* Contact message is only relevant when not adopting via route */}
-        {!isAdoptMode && (
-          <div>
-            <label htmlFor="message">Message</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              placeholder="Enter your message here..."
-              value={formData.message}
-              onChange={handleChange}
-            />
-          </div>
-        )}
-
-        <button type="submit">Submit</button>
+        <label>Email address
+          <input type="email" name="email" autoComplete="email" placeholder="you@example.com" required />
+        </label>
+        <label>{messageLabel}{adoption && <span> (optional)</span>}
+          <textarea name="message" rows="4" required={!adoption}
+            onChange={e => e.target.setCustomValidity(adoption || e.target.value.trim() ? "" : "Please enter a message.")}
+            placeholder={adoption ? "Who would your new friend live with? Tell us about your family and other pets." : "How can we help?"} />
+        </label>
+        <button className="pill" type="submit">
+          {adoption ? "Review inquiry" : "Review message"} <Icon icon={faArrowRight} />
+        </button>
       </form>
-
-      {showMessage && (
-        <p
-          className="submitResponse"
-          role="alert"
-          style={{ marginTop: "12px", textAlign: "center" }}
-        >
-          {submitMessage}
-        </p>
+      {review && (
+        <>
+          <dl>
+            {adoption && <><dt>Pet</dt><dd>{animal?.name || review.pet}</dd></>}
+            <dt>Name</dt><dd>{review.firstName} {review.lastName}</dd>
+            <dt>Email address</dt><dd>{review.email}</dd>
+            {review.message && <><dt>{messageLabel}</dt><dd>{review.message}</dd></>}
+          </dl>
+          <button className="pill" onClick={() => { setReview(null); heading.current.focus(); }}>
+            <Icon icon={faPen} /> Edit details
+          </button>
+        </>
       )}
-    </div>
+      <small>Demo only. You can review your details here, but nothing is sent.</small>
+    </section>
   );
 }

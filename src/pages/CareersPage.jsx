@@ -4,8 +4,8 @@ export default function CareersPage({
   return (
     <section className="careersPage" aria-labelledby="careers-heading">
       <div className="pageContent">
-        <h2 id="careers-heading">{title}</h2>
-        <h3>Benefits include unlimited puppy breath and gratuitous purrs.</h3>
+        <h1 id="careers-heading">{title}</h1>
+        <h2>Benefits include unlimited puppy breath and gratuitous purrs.</h2>
 
         <ul className="careersList">
           <li className="careersListItem">
@@ -38,7 +38,7 @@ export default function CareersPage({
           </li>
         </ul>
 
-        <h3>The purr-fect candidate will possess:</h3>
+        <h2>The purr-fect candidate will possess:</h2>
         <ul className="careersList">
           <li className="careersListItem">
             An unwavering love for animals (even those who think personal space

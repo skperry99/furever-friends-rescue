@@ -21,9 +21,9 @@ export default function StoriesPage() {
   return (
     <section className="storiesPage" aria-labelledby="stories-heading">
       <div className="pageContent">
-        <h2 id="stories-heading" className="storiesPage__title">
+        <h1 id="stories-heading" className="storiesPage__title">
           Adoption Stories
-        </h2>
+        </h1>
 
         <StoryList
           stories={stories}

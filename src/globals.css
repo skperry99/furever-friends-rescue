@@ -113,7 +113,7 @@ header { border-bottom: 1px solid #17364a14; position: relative; z-index: 2; }
 .wave { position: absolute; width: 100%; height: 52px; bottom: calc(100% - 1px); color: var(--brand-teal-100); }
 .sectionHeading { margin-bottom: 28px; }
 .sectionHeading .more { color: var(--brand-teal); }
-.animalsLayout,.adoptionPage { padding-block: 44px; }
+.animalsLayout { padding-block: 44px; }
 .filters { justify-content: center; margin: 24px 0; flex-wrap: wrap; gap: 6px; }
 .filters button { border-radius: 24px; margin: 0; }
 .animals-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; list-style: none; }
@@ -129,213 +129,6 @@ header { border-bottom: 1px solid #17364a14; position: relative; z-index: 2; }
 .animalLink p { font-size: .96rem; font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .footer { justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 32px 7%; background: var(--ink); color: white; }
 .footer-links { list-style: none; gap: 24px; }
-/* Adoption page layout: pet details + form */
-.adoptionLayout {
-  display: grid;
-  gap: 20px;
-  align-items: start;
-  margin: 12px 0 20px;
-}
-
-/* Stack on small screens, side-by-side on larger ones */
-@media (min-width: 900px) {
-  .adoptionLayout {
-    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-  }
-}
-
-.adoptionDetails {
-  border: 4px solid var(--ink);
-  border-radius: 10px;
-  padding: 12px;
-  background-color: var(--brand-teal-100);
-}
-
-.adoptionDetails__image {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-
-.adoptionDetails__name {
-  margin-bottom: 6px;
-}
-
-.adoptionDetails__story {
-  line-height: 1.5;
-  /* important: no line-clamp here so the full story shows */
-}
-
-.adoptionFormWrapper {
-  /* let the form grow and shrink nicely */
-  min-width: 0;
-}
-
-/* Forms */
-.formContainer {
-  background-color: var(--brand-peach);
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  max-width: 720px;
-  margin: 30px auto;
-}
-label {
-  display: block;
-  margin-top: 8px;
-}
-input,
-textarea {
-  display: block;
-  width: 100%;
-  padding: 12px 14px;
-  margin: 8px 0;
-  border: 2px solid;
-  border-radius: 8px;
-}
-textarea {
-  height: 150px;
-  resize: none;
-}
-input::placeholder,
-textarea::placeholder {
-  color: #666;
-  font-style: italic;
-}
-
-/* Simple visibility helpers */
-.visible {
-  display: block;
-}
-.hidden {
-  display: none;
-}
-
-/* Lists */
-.pageContent .careersList,
-.pageContent .volunteerList {
-  list-style-type: square;
-  max-width: 64ch;          /* slightly narrower than 72ch paragraphs */
-  margin: 0 auto 1rem;      /* center the block, add bottom space */
-  padding: 8px 0 8px 1.2rem;/* small left padding so bullets aren't glued to edge */
-  list-style-position: outside;
-}
-
-.careersListItem,
-.volunteerListItem {
-  line-height: 1.5;
-  font-size: 0.95em;
-  margin: 8px 10px;
-  padding: 4px 6px;
-  font-weight: 300;
-}
-
-/* Stories */
-.storiesPage {
-  padding: 16px;
-}
-
-/* Page title – h2 is already centered globally, so just handle spacing */
-.storiesPage__title {
-  margin-bottom: 1rem;
-}
-
-/* Stories grid container */
-.storyList {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-  align-items: stretch;
-  align-content: center;
-
-  /* Center the grid and keep it from getting too wide */
-  margin: 4vw auto;
-  max-width: 900px;
-  padding: 0;
-}
-
-/* Individual story “card” */
-.storyList__item {
-  background-color: hsl(179 75% 94%);
-  border: 1px solid hsl(179 75% 80%);
-  border-radius: 10px;
-
-  width: 230px;
-  min-height: 110px;
-  padding: 18px 18px 20px; /* a bit more breathing room */
-
-  font-style: italic;
-  font-weight: 300;
-  text-align: center;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  position: relative; /* enable pseudo-elements */
-  overflow: hidden; /* keep decorations inside corners */
-
-  /* Soft card-y feel */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-  transition: transform 0.18s ease, box-shadow 0.18s ease,
-    background-color 0.18s ease;
-}
-
-/* Decorative quote mark in the top-left */
-.storyList__item::before {
-  content: "“";
-  position: absolute;
-  top: 6px;
-  left: 10px;
-
-  font-size: 1.8rem;
-  line-height: 1;
-  color: rgba(0, 0, 0, 0.14); /* very soft, just a hint */
-  pointer-events: none;
-}
-
-/* Decorative paw in the bottom-right */
-.storyList__item::after {
-  content: "🐾";
-  position: absolute;
-  bottom: 6px;
-  right: 10px;
-
-  font-size: 1.4rem;
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Hover / focus effect for cards */
-.storyList__item:hover,
-.storyList__item:focus-visible {
-  background-color: hsl(179 75% 88%);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
-  transform: translateY(-2px);
-}
-
-/* Empty-state message */
-.storyList__empty {
-  text-align: center;
-  font-style: italic;
-  margin: 2rem auto 1.5rem;
-  max-width: 40ch;
-}
-
-/* Animations */
-@keyframes slide-in {
-  from {
-    transform: translateX(150vw) scaleX(2);
-  }
-  to {
-    transform: translateX(0) scaleX(1);
-  }
-}
-
 /* Responsive */
 
 @media (max-width: 1000px) {
@@ -381,20 +174,7 @@ textarea::placeholder {
   h4 {
     font-size: 0.9rem;
   }
-  /* Stories – tiny screens */
-  .storyList {
-    gap: 14px;
-    margin: 24px auto;
-    max-width: 100%;
-  }
-
-  .storyList__item {
-    width: 100%; /* full-width card on phones */
-    max-width: 320px; /* but don’t get too wide */
-    margin: 0 auto;
-  }
 }
-
 @media (max-width: 480px) {
   .animalsLayout .animals-grid { grid-template-columns: 1fr; }
   .featured p { display: none; }
@@ -402,83 +182,140 @@ textarea::placeholder {
   .sectionHeading { flex-direction: column; }
   .footer { justify-content: center; text-align: center; }
 }
-/* About */
-/* Outer section just provides background/padding if needed */
-.aboutPage {
-  padding: 16px;
-}
-
-/* The actual two-column layout lives on pageContent */
-.aboutPage .pageContent {
+/* Contact and adoption */
+.spread {
+  max-width: 1080px;
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   align-items: start;
+  gap: clamp(36px, 6vw, 86px);
+  padding-block: 52px 76px;
 }
-
-.aboutMedia img {
-  width: 100%;
-  max-width: 700px;
-  height: auto;
-  border-radius: 10px;
-  display: block;
-  margin: 0 auto;
+.spread h1, .aboutText h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  text-align: left;
+  margin-bottom: 16px;
 }
-
-/* Make the about text nicely readable */
-.aboutText p {
-  max-width: 72ch;
-  margin: 0 auto 1rem;
-  padding: 12px 0;
+.spread em { font-style: normal; color: var(--brand-teal); }
+.profile .more { color: var(--brand-teal); margin-bottom: 18px; }
+.portrait {
+  background: var(--brand-teal-100);
+  border-radius: 32px;
+  margin: 24px 0;
+  padding: 18px;
+  isolation: isolate;
 }
-
-/* Make the about heading nicely spaced */
-.aboutText > h2 {
-  margin-bottom: 8px;
-}
-
-/* Two-column layout on wider screens */
-@media (min-width: 900px) {
-  .aboutPage .pageContent {
-    grid-template-columns: 1fr 1.2fr; /* image | text */
-  }
-}
-
-/* Careers & Volunteer spacing */
-.careersPage,
-.volunteerPage,
-.contactPage {
-  padding: 16px;
-}
-.careersPage h3,
-.volunteerPage h3 {
-  margin: 12px 0 6px;
-}
-
-/* Contact layout */
-.contactLayout {
+.portrait img { height: 220px; object-fit: contain; mix-blend-mode: multiply; }
+.contact img { width: 100%; height: 180px; object-fit: cover; object-position: center 78%; margin: 20px 0 24px; border-radius: 22px; }
+.contact address {
   display: grid;
-  gap: 20px;
-  align-items: start;
-  margin: 12px 0 20px;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  font-style: normal;
+  line-height: 1.45;
+  font-size: 1rem;
 }
-.contactMedia img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
+.contact strong { display: block; font-size: 1.08rem; }
+.contact svg, .paper h2 svg {
+  background: var(--brand-teal-100);
+  color: var(--brand-teal);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  padding: 12px;
+}
+.contact a, .careersPage a { color: var(--brand-teal); overflow-wrap: anywhere; }
+
+/* Shared form styles */
+.paper {
+  background: white;
+  border: 1px solid #dce9e6;
+  box-shadow: 0 12px 36px #17364a0a;
+  border-radius: 28px;
+  padding: clamp(22px, 3vw, 42px);
+}
+.paper h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 26px;
+}
+.paper h2:focus { outline: none; }
+.paper label, .paper dt {
   display: block;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 18px;
 }
-.logistics address,
-.logistics p {
-  margin: 8px 0;
-}
-.logistics a {
+.paper dt { margin-bottom: 4px; }
+.paper dd { overflow-wrap: anywhere; white-space: pre-wrap; margin-bottom: 18px; }
+.names { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.paper input, .paper textarea, .paper select {
+  display: block;
+  width: 100%;
+  font: 600 1rem/1.5 Nunito, "Segoe UI", sans-serif;
   color: inherit;
-  text-decoration: underline;
+  padding: 12px 14px;
+  border: 1px solid #a9c0c2;
+  border-radius: 12px;
+  background: #fcfefd;
+  margin-top: 7px;
+  resize: vertical;
 }
+.paper :is(input,textarea,select):focus {
+  outline: 3px solid #b8eee6;
+  outline-offset: 1px;
+  border-color: var(--brand-teal);
+}
+.paper ::placeholder, .paper span, .paper small { color: #546b77; font-weight: 600; }
+.paper small { display: block; margin-top: 14px; line-height: 1.5; text-align: center; }
+.paper button { width: 100%; margin: 4px 0 0; justify-content: center; font-size: 1.05rem; font-weight: 800; }
 
-/* Two-column contact on wide screens */
-@media (min-width: 900px) {
-  .contactLayout {
-    grid-template-columns: 1.2fr 1fr; /* image | details */
-  }
+/* Rescue information and stories */
+.pageContent, .missing { padding-block: 56px 76px; }
+.pageContent h1 { margin: 0 auto 24px; max-width: 26ch; text-wrap: balance; }
+.pageContent h2 { font-size: 1.7rem; margin: 30px auto 18px; color: var(--brand-teal); }
+.pageContent .pill, .missing .pill { margin: 20px auto 0; }
+.aboutPage .pageContent { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 5%; }
+.aboutMedia img { border-radius: 30px; }
+.aboutText .pill, .aboutText h1 { margin-left: 0; }
+.pageContent ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  margin: 28px auto;
+}
+.pageContent li {
+  background: var(--brand-teal-100);
+  padding: 26px;
+  line-height: 1.6;
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+.pageContent li:nth-child(4n+2), .pageContent li:nth-child(4n+3) { background: #ffebd4; }
+.pageContent li:last-child:nth-child(odd) { grid-column: 1/-1; }
+.pageContent li strong { display: block; font: 600 1.3rem/1.2 Fredoka, sans-serif; margin-bottom: 8px; }
+.storiesPage .pageContent { max-width: 850px; }
+.storyList li { font-size: 1.2rem; white-space: pre-wrap; }
+.storyList li::before { content: "“"; display: block; font: bold 4rem/.8 Georgia; color: var(--brand-teal); }
+.storiesPage .paper label { font-size: 1.4rem; font-family: Fredoka, sans-serif; font-weight: 600; }
+.missing { text-align: center; }
+.missing img { margin-bottom: 24px; mix-blend-mode: multiply; }
+@media (max-width: 760px) {
+  .spread, .pageContent, .missing { padding-block: 32px 48px; }
+  .spread, .aboutPage .pageContent, .pageContent ul { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .contact { display: contents; }
+  .contact h1, .contact img { margin: 0; }
+  .contact img, .contact address { order: 1; }
+  .contact img { height: auto; }
+  .portrait img { height: 160px; }
+  .aboutMedia img { max-height: 240px; }
+}
+@media (max-width: 530px) {
+  .names { grid-template-columns: 1fr; gap: 0; }
+  .paper { padding: 20px; }
+  .paper h2 { font-size: 1.4rem; gap: 8px; }
 }

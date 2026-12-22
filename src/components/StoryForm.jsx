@@ -1,38 +1,20 @@
-import { useState } from "react";
-
 export default function StoryForm({ onSubmit }) {
-  const [storyText, setStoryText] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const value = storyText.trim(); // ✅ call trim()
-    if (!value) return; // guard against empty strings
-    onSubmit(value);
-    setStoryText("");
-  };
+  function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    onSubmit(form.elements.storyText.value.trim());
+    form.reset();
+  }
 
   return (
-    <div className="formContainer">
-      <form onSubmit={handleSubmit} noValidate>
-        <label
-          htmlFor="storyText"
-          style={{ display: "block", marginBottom: 6 }}
-        >
-          Share your adoption story
-        </label>
-        <textarea
-          id="storyText"
-          name="storyText"
-          rows={5}
-          placeholder="Tell us your pet adoption story..."
-          value={storyText}
-          onChange={(e) => setStoryText(e.target.value)}
-          maxLength={800} // optional: light guard
-        />
-        <button type="submit" style={{ marginTop: 8 }}>
-          Submit
-        </button>
-      </form>
-    </div>
+    <form className="paper" onSubmit={submit}>
+      <label>Share your adoption story
+        <textarea name="storyText" rows={4} required maxLength={800}
+          onChange={e => e.target.setCustomValidity(e.target.value.trim() ? "" : "Please enter a story.")}
+          placeholder="What do you remember about your first day together?" />
+      </label>
+      <button className="pill" type="submit">Add my story</button>
+      <small>Your story stays on this page until you leave or refresh.</small>
+    </form>
   );
 }
